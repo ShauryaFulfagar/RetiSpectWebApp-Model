@@ -72,8 +72,10 @@ X_train, X_test, y_train, y_test, y_train_encoded, y_test_encoded = train_test_s
 )
 
 # Create validation set
+# Get the encoded labels for current training set
+y_train_classes = np.argmax(y_train, axis=1)
 X_train, X_val, y_train, y_val = train_test_split(
-    X_train, y_train, test_size=0.15, random_state=42, stratify=y_train_encoded[:len(X_train)]
+    X_train, y_train, test_size=0.15, random_state=42, stratify=y_train_classes
 )
 
 print(f"Training samples: {len(X_train)}")
