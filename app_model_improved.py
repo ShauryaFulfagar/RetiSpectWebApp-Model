@@ -7,6 +7,10 @@ This script implements multiple strategies to improve model accuracy:
 4. Advanced callbacks (ReduceLROnPlateau, EarlyStopping)
 5. Stratified split and class weights
 6. Improved data augmentation
+
+Note: This script uses keras imported from TensorFlow (via 'import keras').
+For TensorFlow 2.x, keras is integrated and importing it directly works seamlessly.
+If you encounter issues, you can use 'from tensorflow import keras' instead.
 """
 
 import os
@@ -126,7 +130,7 @@ for layer in base_model.layers:
 # Compile model
 model.compile(
     loss='categorical_crossentropy',
-    optimizer=Adam(lr=initial_lr),
+    optimizer=Adam(learning_rate=initial_lr),
     metrics=['accuracy']
 )
 
@@ -190,7 +194,7 @@ for layer in base_model.layers[-4:]:
 # Recompile with lower learning rate for fine-tuning
 model.compile(
     loss='categorical_crossentropy',
-    optimizer=Adam(lr=initial_lr / 10),
+    optimizer=Adam(learning_rate=initial_lr / 10),
     metrics=['accuracy']
 )
 

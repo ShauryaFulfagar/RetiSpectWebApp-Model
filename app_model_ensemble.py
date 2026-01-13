@@ -13,11 +13,10 @@ from sklearn.utils import shuffle
 from keras.preprocessing.image import ImageDataGenerator
 from keras.applications.vgg16 import VGG16
 from keras.applications.resnet50 import ResNet50
-from keras.applications.inception_v3 import InceptionV3, preprocess_input as inception_preprocess
 from keras.applications.vgg16 import preprocess_input as vgg_preprocess
 from keras.applications.resnet50 import preprocess_input as resnet_preprocess
 from keras.models import Model
-from keras.layers import Dense, Dropout, BatchNormalization, GlobalAveragePooling2D, Input, Average
+from keras.layers import Dense, Dropout, BatchNormalization, GlobalAveragePooling2D
 from keras.optimizers import Adam
 from keras.utils import to_categorical
 from keras.callbacks import ModelCheckpoint, ReduceLROnPlateau, EarlyStopping
@@ -106,7 +105,7 @@ def create_model(base_model_func, preprocess_func, name):
     # Compile
     model.compile(
         loss='categorical_crossentropy',
-        optimizer=Adam(lr=initial_lr),
+        optimizer=Adam(learning_rate=initial_lr),
         metrics=['accuracy']
     )
     

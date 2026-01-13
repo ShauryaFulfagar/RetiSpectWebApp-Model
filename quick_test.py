@@ -109,7 +109,7 @@ for layer in base_model_simple.layers:
 
 model_baseline.compile(
     loss='categorical_crossentropy',
-    optimizer=Adam(lr=initial_lr),
+    optimizer=Adam(learning_rate=initial_lr),
     metrics=['accuracy']
 )
 
@@ -153,7 +153,7 @@ for layer in base_model_improved.layers:
 
 model_improved.compile(
     loss='categorical_crossentropy',
-    optimizer=Adam(lr=initial_lr),
+    optimizer=Adam(learning_rate=initial_lr),
     metrics=['accuracy']
 )
 
