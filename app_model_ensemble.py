@@ -70,7 +70,7 @@ X_train, X_test, y_train, y_test = train_test_split(
 )
 
 X_train, X_val, y_train, y_val = train_test_split(
-    X_train, y_train, test_size=0.15, random_state=42
+    X_train, y_train, test_size=0.15, random_state=42, stratify=np.argmax(y_train, axis=1)
 )
 
 print(f"Training samples: {len(X_train)}")
@@ -191,13 +191,13 @@ resnet_classes = np.argmax(resnet_pred, axis=1)
 
 # Simple voting
 voting_pred = []
-for v, r in zip(vgg_classes, resnet_classes):
+for i, (v, r) in enumerate(zip(vgg_classes, resnet_classes)):
     if v == r:
         voting_pred.append(v)
     else:
         # Use the model with higher confidence
-        v_conf = np.max(vgg_pred[len(voting_pred)])
-        r_conf = np.max(resnet_pred[len(voting_pred)])
+        v_conf = np.max(vgg_pred[i])
+        r_conf = np.max(resnet_pred[i])
         voting_pred.append(v if v_conf > r_conf else r)
 
 voting_accuracy = np.mean(np.array(voting_pred) == true_classes)

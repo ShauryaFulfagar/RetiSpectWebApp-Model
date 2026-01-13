@@ -71,11 +71,11 @@ img_data, target_column_onehot = shuffle(img_data, target_column_onehot, random_
 
 # Split
 X_train, X_test, y_train, y_test = train_test_split(
-    img_data, target_column_onehot, test_size=0.2, random_state=42
+    img_data, target_column_onehot, test_size=0.2, random_state=42, stratify=target_column
 )
 
 X_train, X_val, y_train, y_val = train_test_split(
-    X_train, y_train, test_size=0.15, random_state=42
+    X_train, y_train, test_size=0.15, random_state=42, stratify=np.argmax(y_train, axis=1)
 )
 
 print(f"\nData split:")
