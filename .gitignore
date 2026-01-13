@@ -1,3 +1,40 @@
 
 /dataset
 /Models
+
+# Model files (large binary files)
+*.h5
+*.hdf5
+*.pb
+*.pkl
+
+# Training outputs
+*.png
+*.jpg
+*.jpeg
+
+# Results
+*_results.txt
+ensemble_results.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
